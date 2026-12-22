@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="IoTDeviceMonitor.Tests/IoTDeviceMonitor.Tests.csproj" />
+  <Project Path="IoTDeviceMonitor/IoTDeviceMonitor.csproj" />
+</Solution>
