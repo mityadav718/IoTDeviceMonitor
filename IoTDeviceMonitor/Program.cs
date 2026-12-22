@@ -1,8 +1,23 @@
-﻿using IoTDeviceMonitor.Models;
+﻿using IoTDeviceMonitor.Exceptions;
+using IoTDeviceMonitor.Models;
 
 var now = DateTime.Now;
-Device gw = new GatewayDevice("gw-1", "Main Gateway", "192.168.1.1", DeviceStatus.Online, now, now, "MQTT");
-Device sensor = new SensorDevice("sen-1", "Temp Sensor", "192.168.1.10", DeviceStatus.Online, now, now, "Temperature");
 
-foreach (Device d in new[] { gw, sensor })
-    Console.WriteLine($"{d}  | critical? {d.IsCritical} | {d.Details}");
+// 1) good data is accepted and cleaned up
+var ok = new SensorDevice(" sen-7 ", "  Lab Sensor ", "10.0.0.07", DeviceStatus.Online, now, now, "Humidity");
+Console.WriteLine($"Accepted: {ok}");
+
+// 2) bad data is rejected
+string[] badIps = { "999.1.1.1", "192.168.1", "abc", "0.0.0.0" };
+foreach (var ip in badIps)
+{
+    try
+    {
+        _ = new SensorDevice("S-1", "Test", ip, DeviceStatus.Online, now, now, "Temp");
+        Console.WriteLine($"ERROR - {ip} was accepted!");
+    }
+    catch (InvalidDeviceDataException ex)
+    {
+        Console.WriteLine($"Rejected '{ip}': {ex.Message}");
+    }
+}
