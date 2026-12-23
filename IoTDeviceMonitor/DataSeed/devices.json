@@ -1,0 +1,82 @@
+﻿[
+  {
+    "kind": "gateway",
+    "id": "GW-001",
+    "name": "Main Building Gateway",
+    "ipAddress": "192.168.1.1",
+    "status": "Online",
+    "registeredAt": "2026-11-02T09:00:00",
+    "lastUpdated": "2026-12-10T08:30:00",
+    "protocol": "MQTT"
+  },
+  {
+    "kind": "gateway",
+    "id": "GW-002",
+    "name": "Warehouse Gateway",
+    "ipAddress": "192.168.1.2",
+    "status": "Online",
+    "registeredAt": "2026-11-02T09:05:00",
+    "lastUpdated": "2026-12-12T14:10:00",
+    "protocol": "Zigbee"
+  },
+  {
+    "kind": "sensor",
+    "id": "SEN-101",
+    "name": "Server Room Temperature",
+    "ipAddress": "192.168.1.10",
+    "status": "Online",
+    "registeredAt": "2026-11-03T10:00:00",
+    "lastUpdated": "2026-12-15T11:45:00",
+    "measurementType": "Temperature"
+  },
+  {
+    "kind": "sensor",
+    "id": "SEN-102",
+    "name": "Warehouse Humidity",
+    "ipAddress": "192.168.1.9",
+    "status": "Offline",
+    "registeredAt": "2026-11-03T10:20:00",
+    "lastUpdated": "2026-12-16T16:02:00",
+    "measurementType": "Humidity"
+  },
+  {
+    "kind": "sensor",
+    "id": "SEN-103",
+    "name": "Cold Storage Temperature",
+    "ipAddress": "192.168.1.11",
+    "status": "Maintenance",
+    "registeredAt": "2026-11-04T08:15:00",
+    "lastUpdated": "2026-12-17T09:20:00",
+    "measurementType": "Temperature"
+  },
+  {
+    "kind": "camera",
+    "id": "CAM-201",
+    "name": "Front Entrance Camera",
+    "ipAddress": "192.168.2.20",
+    "status": "Online",
+    "registeredAt": "2026-11-05T13:00:00",
+    "lastUpdated": "2026-12-01T10:00:00",
+    "resolution": "4K"
+  },
+  {
+    "kind": "camera",
+    "id": "CAM-202",
+    "name": "Loading Bay Camera",
+    "ipAddress": "192.168.2.21",
+    "status": "Online",
+    "registeredAt": "2026-11-05T13:10:00",
+    "lastUpdated": "2026-12-01T10:05:00",
+    "resolution": "1080p"
+  },
+  {
+    "kind": "camera",
+    "id": "CAM-203",
+    "name": "Car Park Camera",
+    "ipAddress": "192.168.2.22",
+    "status": "Offline",
+    "registeredAt": "2026-11-06T09:30:00",
+    "lastUpdated": "2026-12-18T07:55:00",
+    "resolution": "1080p"
+  }
+]
