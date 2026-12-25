@@ -1,8 +1,22 @@
-﻿using IoTDeviceMonitor.Factories;
-using IoTDeviceMonitor.Models;
+﻿using IoTDeviceMonitor.Data;
+using IoTDeviceMonitor.Infrastructure;
+using IoTDeviceMonitor.Interfaces;
+using IoTDeviceMonitor.Reports;
+using IoTDeviceMonitor.Services;
 
-foreach (var type in Enum.GetValues<DeviceType>())
-{
-    var d = DeviceFactory.Create(type, $"{type}-1".ToUpper(), $"Demo {type}", $"10.0.0.{(int)type + 1}", DeviceStatus.Online);
-    Console.WriteLine($"{type,-8} -> {d.GetType().Name,-14} {d.Details}   critical={d.IsCritical}");
-}
+var logger = FileLogger.Instance;
+var manager = new DeviceManager(new JsonDeviceRepository(AppPaths.DevicesFile, logger), logger);
+manager.Load();
+
+var summary = HealthSummary.Calculate(manager.Devices);
+Console.WriteLine($"Overall: {summary.Overall}  Online {summary.Online}/{summary.Total} ({summary.OnlinePercentage}%)");
+
+var service = new ReportService(
+    new IReportExporter[] { new TextReportExporter(), new CsvReportExporter() },
+    AppPaths.ReportsDirectory, logger);
+foreach (var path in service.ExportAll(manager.Devices)) Console.WriteLine("Wrote " + path);
+
+Console.WriteLine();
+Console.WriteLine("--- Benchmark: 1000 generated devices, 5 runs ---");
+foreach (var row in SortBenchmark.Run(SortBenchmark.BuildScaledDataSet(1000), 5))
+    Console.WriteLine($"{row.Algorithm,-20}{row.AverageMicroseconds,12:0.0} microseconds");
